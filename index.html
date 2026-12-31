@@ -4,6 +4,13 @@
 <meta name="claude:search" content="Мобільне меню ресторану «Кактус» на вул. Корзо, 7 в Ужгороді, яке гість відкриває за QR-кодом зі столика. Страви, піца, напої та бар з цінами, пошук, перемикач української й англійської. Жовтий, зелений і коричневий кольори логотипа з кактусом. Restaurant QR menu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Меню ресторану «Кактус», Ужгород, вул. Корзо, 7">
+<link rel="canonical" href="https://sashalyash.github.io/KaktusQrMenu/">
+<link rel="icon" type="image/png" href="assets/icon-64.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<!-- Адреси нижче мають бути повними. Після переїзду на свій домен замініть їх і canonical вище. -->
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Кактус">
+<meta property="og:title" content="Меню ресторану «Кактус»"><meta property="og:description" content="Ужгород, вул. Корзо, 7. Страви, піца, напої та бар з цінами.">
+<meta property="og:url" content="https://sashalyash.github.io/KaktusQrMenu/"><meta property="og:image" content="https://sashalyash.github.io/KaktusQrMenu/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Логотип ресторану «Кактус»">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff0a3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Podkova:wght@600;800&display=swap" rel="stylesheet">
@@ -63,11 +70,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #q{flex:1;height:46px;border:0;border-radius:8px;background:#fff;color:var(--bark);padding:0 14px;font-size:16px;appearance:none}
 </style>
 <nav class="bar" id="bar">
-<button id="all" type="button" aria-label="Усі розділи"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-<button id="find" type="button" aria-label="Пошук"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
-<div class="rail" id="rail"><button class="more" id="prev" type="button" tabindex="-1" aria-label="Попередні розділи"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="chips" id="chips"></div><button class="more" id="next" type="button" tabindex="-1" aria-label="Наступні розділи"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<button id="all" type="button" data-a="aAll" aria-label="Усі розділи"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="find" type="button" data-a="aFind" aria-label="Пошук"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<div class="rail" id="rail"><button class="more" id="prev" type="button" tabindex="-1" data-a="aPrev" aria-label="Попередні розділи"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="chips" id="chips"></div><button class="more" id="next" type="button" tabindex="-1" data-a="aNext" aria-label="Наступні розділи"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <input id="q" type="search" enterkeyhint="search" autocomplete="off" hidden>
-<button id="shut" type="button" aria-label="Закрити пошук" hidden><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<button id="shut" type="button" data-a="aShut" aria-label="Закрити пошук" hidden><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </nav>
 
 <style>
@@ -88,9 +95,12 @@ h2{font-size:clamp(30px,8vw,42px)}.bar-g h2{color:var(--sun)}
 .price small{font-weight:400;font-size:14px;color:var(--soft)}
 .price .by{flex-direction:column;align-items:center;gap:0}
 .bar-g .price span{background:#ffffff12;border-color:#ffffff24}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.finding main{min-height:calc(100vh - 60px)}#find.calm{outline:0}
 .none{padding:48px var(--side);font-size:18px;min-height:50vh}
 </style>
-<main id="menu"></main>
+<p class="sr" id="found" role="status"></p>
+<main id="menu"><noscript><p class="none">Щоб побачити меню, увімкніть JavaScript у браузері або зателефонуйте нам: <a href="tel:+380503720455">050 372 04 55</a>.</p></noscript></main>
 
 <style>
 footer{background:var(--leaf);color:#fff;padding:40px var(--side) calc(44px + env(safe-area-inset-bottom));display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
@@ -116,7 +126,7 @@ dialog::backdrop{background:#2c100cb0}
 .db nav a.now{background:var(--sun);border-color:var(--sun)}
 .db h3{font-size:20px;color:var(--leaf);margin:18px 0 10px}.db h3:first-child{margin-top:4px}
 </style>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1" autofocus></h2><button id="dx" type="button" aria-label="Закрити">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1" autofocus></h2><button id="dx" type="button" data-a="aX" aria-label="Закрити">×</button></div><div class="db" id="db"></div></dialog>
 
 <script>
 /* ===== МЕНЮ. Щоб змінити страву або ціну, правте рядки нижче. =====
@@ -131,7 +141,7 @@ const MENU=`
 Кремзлики зі сметаною ~ Potato pancakes with sour cream ~ 300/75 ~ 160
 Кремзлики по-гуцульськи зі смаженою свининою ~ Potato pancakes with fried pork and mushroom sauce ~ 200/75/100 ~ 330
 Гуляш з оленини ~ Venison stew ~ 200 ~ 280
-Угорський гуляш ~ Hungarian gulyás ~ 200 ~ 180 ~ ~ Stew of meat and vegetables
+Угорський гуляш ~ Hungarian gulyás ~ 200 ~ 180 ~ Тушковане м’ясо з овочами ~ Stew of meat and vegetables
 Млинці з м’ясом під грибним соусом ~ Pancakes with meat and mushrooms ~ 200/100 ~ 270
 Лоці печене ~ Pork steak with onions ~ 100/40/50 ~ 210
 Відбивна по-гуцульськи в картопляній паніровці ~ Transcarpathian pork chop in potato breading ~ 200/50 ~ 200
@@ -143,7 +153,7 @@ const MENU=`
 Стейк свинячий на ребрі ~ Smoked pork BBQ ~ ~ 140*
 Білі гриби у сметанному соусі ~ Mushrooms with sour cream ~ 150 ~ 220
 Люля-кебаб з оленини ~ Venison lula kebab ~ 200/50 ~ 370
-Дошка Шерифа ~ Sheriff’s board ~ 800/600/300 ~ 1700 ~ ~ A platter with beef, chicken, pork and baked potato with lard
+Дошка Шерифа ~ Sheriff’s board ~ 800/600/300 ~ 1700 ~ Яловичина, курка, свинина та печена картопля з салом ~ A platter with beef, chicken, pork and baked potato with lard
 # sides ~ Гарніри ~ Side dishes
 Картопля з салом та бринзою ~ Roast potatoes with bacon and cheese ~ 300 ~ 120
 Картопля пюре ~ Mashed potatoes ~ 200 ~ 75
@@ -153,27 +163,27 @@ const MENU=`
 Грибова поливка з локшиною ~ Mushroom soup with noodles ~ 350 ~ 160
 Угорська уха ~ Hungarian fish soup ~ 500 ~ 190
 Курячий бульйон ~ Chicken broth with noodles ~ 350 ~ 110
-Борщ ~ Borsch ~ 350 ~ 140 ~ ~ Beetroot soup with vegetables and veal
-Бограч ~ Bograch ~ 400 ~ 160 ~ ~ Traditional Hungarian soup of pork, potato and spices
-Боб-гуляш по-угорськи ~ Hungarian bean goulash ~ 500 ~ 210 ~ ~ Famous Hungarian soup of smoked pork, beans and paprika
+Борщ ~ Borsch ~ 350 ~ 140 ~ Суп із буряком, овочами та телятиною ~ Beetroot soup with vegetables and veal
+Бограч ~ Bograch ~ 400 ~ 160 ~ Традиційний угорський суп зі свининою, картоплею та спеціями ~ Traditional Hungarian soup of pork, potato and spices
+Боб-гуляш по-угорськи ~ Hungarian bean goulash ~ 500 ~ 210 ~ Відомий угорський суп із копченою свининою, квасолею та паприкою ~ Famous Hungarian soup of smoked pork, beans and paprika
 Суп по-гуцульськи ~ Hutsul soup ~ 350 ~ 150
 # salads ~ Салати ~ Salads
 Салат «Цезар» ~ Caesar salad ~ 300 ~ 190
 Салат «Цезар» з лососем ~ Caesar salad with salmon ~ 280 ~ 250
-Салат «Корзо» ~ Korzo salad ~ 250 ~ 120 ~ ~ Ham, cheese, peas and pickles in mayonnaise
-Салат «Шопський» ~ Shopska salad ~ 200 ~ 130 ~ ~ Tomatoes, cucumbers and peppers under a thick layer of grated cheese
+Салат «Корзо» ~ Korzo salad ~ 250 ~ 120 ~ Шинка, сир, горошок і мариновані огірки з майонезом ~ Ham, cheese, peas and pickles in mayonnaise
+Салат «Шопський» ~ Shopska salad ~ 200 ~ 130 ~ Помідори, огірки та перець під товстим шаром тертого сиру ~ Tomatoes, cucumbers and peppers under a thick layer of grated cheese
 Салат з яловичиною гриль ~ Grilled beef salad ~ 300 ~ 250
 Салат грецький ~ Greek salad ~ 200 ~ 180
-Салат картопляний з курячим філе ~ Potato salad with chicken ~ 200 ~ 120 ~ ~ Chicken fillet and mushrooms in mayonnaise
+Салат картопляний з курячим філе ~ Potato salad with chicken ~ 200 ~ 120 ~ Куряче філе та гриби з майонезом ~ Chicken fillet and mushrooms in mayonnaise
 Салат «Полонинський» ~ Fresh vegetable salad ~ 250 ~ 90
 Салат зі свіжої капусти ~ Fresh cabbage salad ~ 200 ~ 65
 Свіжі огірки та томати зі сметаною ~ Tomatoes and cucumbers with sour cream ~ 200 ~ 90
 Мариновані огірки/помідори з цибулею ~ Pickled cucumbers/tomatoes with onions ~ 250 ~ 100
 Салат з квашеної капусти ~ Sauerkraut ~ 250 ~ 100
-Мексиканський салат ~ Mexican salad ~ 200 ~ 165 ~ ~ Beans, beef, tomatoes, hot sauce
+Мексиканський салат ~ Mexican salad ~ 200 ~ 165 ~ Квасоля, яловичина, помідори, гострий соус ~ Beans, beef, tomatoes, hot sauce
 Салат з тунцем гриль ~ Grilled tuna salad ~ 300 ~ 250
 # starters ~ Закуски ~ Appetizers
-Сирний сет ~ Cheese set ~ 200/80 ~ 280 ~ ~ Mozzarella, parmigiano, blue cheese, cheese, nuts
+Сирний сет ~ Cheese set ~ 200/80 ~ 280 ~ Моцарела, пармезан, сир із блакитною пліснявою, сир, горіхи ~ Mozzarella, parmigiano, blue cheese, cheese, nuts
 Закуска до горілки ~ Vodka appetizer ~ 200 ~ 110 ~ Сало, мариновані огірки, гострий перець ~ Lard, pickles, hot pepper
 Ковбойська закуска до горілки ~ Cowboy vodka appetizer ~ 1100 ~ 465 ~ Сало, оселедець, мариновані огірки, квашена капуста, гострий перець ~ Lard, herring, pickles, sauerkraut, hot pepper
 М’ясна закуска ~ Meat platter ~ 200 ~ 220
@@ -183,7 +193,7 @@ const MENU=`
 Курячі сердечка ~ Chicken hearts ~ 200/50 ~ 180
 Смажені курячі крильця в соусі ~ Fried chicken wings in sauce ~ 300/50 ~ 300
 Мисливські ковбаски з грінками ~ Grilled sausages with toast ~ 160/100/50 ~ 150
-Бастурма ~ Pastirma ~ 50/50 ~ 135 ~ ~ Highly seasoned, air-dried cured beef
+Бастурма ~ Pastirma ~ 50/50 ~ 135 ~ В’ялена яловичина з прянощами ~ Highly seasoned, air-dried cured beef
 Сирна помазанка ~ Melted cheese cream ~ 200/100 ~ 180
 Яєшня з шинкою на тості ~ Fried eggs with ham on toast ~ 120/50 ~ 120
 Омлет з шинкою та салом ~ Scrambled eggs with bacon and ham ~ 120/50 ~ 110
@@ -204,7 +214,7 @@ const MENU=`
 Відбивна куряча в яйці або сухарях ~ Chicken schnitzel ~ 125/50 ~ 150
 Куряче філе під легким соусом ~ Chicken fillet in creamy sauce ~ 100/100/50 ~ 150
 Курча з білими грибами ~ Chicken fillet with mushrooms and sour cream sauce ~ 180/50 ~ 230
-Татарський біфштекс ~ Steak tartare ~ 130/100 ~ 285 ~ ~ Raw minced beef with raw egg
+Татарський біфштекс ~ Steak tartare ~ 130/100 ~ 285 ~ Сира рублена яловичина з сирим яйцем ~ Raw minced beef with raw egg
 Яловичина гриль під грибним соусом ~ Beef BBQ with mushroom sauce ~ 150/100 ~ 400
 Відварна яловичина під легким соусом ~ Tender beef in cream sauce ~ 200/50 ~ 230
 Стейк з яловичини ~ Beef steak ~ 200/50 ~ 395
@@ -344,8 +354,8 @@ Aperol ~ Aperol ~ ~ 70
 `;
 {
 const T={
-uk:{h1:'Меню ресторану',addr:'Ужгород, вул.\u00a0Корзо,\u00a07',route:'Прокласти маршрут',ft:'Замовити столик',addr2:'Ужгород, Закарпатська область, вул.\u00a0Корзо,\u00a07',chk:'Не дали чек?',chkp:'Шановні гості! Якщо вам не видали друкований чек, офіціант або бармен оплатить рахунок замість вас.',q:'Страва або інгредієнт',all:'Розділи меню',bar:'Напої та бар',per:'за 100 г',g:' г',none:'Нічого не знайшли. Спробуйте коротше слово.'},
-en:{h1:'Restaurant menu',addr:'7 Korzo St, Uzhhorod',route:'Get directions',ft:'Book a table',addr2:'7 Korzo St, Uzhhorod, Zakarpattia, Ukraine',chk:'No receipt?',chkp:'Dear guests! If you are not given a printed receipt, the staff will pay the bill for you.',q:'Dish or ingredient',all:'Menu sections',bar:'Drinks and bar',per:'per 100 g',g:' g',none:'Nothing found. Try a shorter word.'}};
+uk:{h1:'Меню ресторану',addr:'Ужгород, вул.\u00a0Корзо,\u00a07',route:'Прокласти маршрут',ft:'Замовити столик',addr2:'Ужгород, Закарпатська область, вул.\u00a0Корзо,\u00a07',chk:'Не дали чек?',chkp:'Шановні гості! Якщо вам не видали друкований чек, офіціант або бармен оплатить рахунок замість вас.',q:'Страва або інгредієнт',all:'Розділи меню',bar:'Напої та бар',per:'за 100 г',g:' г',none:'Нічого не знайшли. Спробуйте коротше слово.',found:'Знайдено позицій: ',title:'Меню ресторану Кактус',aAll:'Усі розділи',aFind:'Пошук',aPrev:'Попередні розділи',aNext:'Наступні розділи',aShut:'Закрити пошук',aX:'Закрити'},
+en:{h1:'Restaurant menu',addr:'7 Korzo St, Uzhhorod',route:'Get directions',ft:'Book a table',addr2:'7 Korzo St, Uzhhorod, Zakarpattia, Ukraine',chk:'No receipt?',chkp:'Dear guests! If you are not given a printed receipt, the staff will pay the bill for you.',q:'Dish or ingredient',all:'Menu sections',bar:'Drinks and bar',per:'per 100 g',g:' g',none:'Nothing found. Try a shorter word.',found:'Items found: ',title:'Kaktus restaurant menu',aAll:'All sections',aFind:'Search',aPrev:'Previous sections',aNext:'Next sections',aShut:'Close search',aX:'Close'}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const groups=[],secs=[];
@@ -359,22 +369,36 @@ for(const line of MENU.trim().split('\n')){
 }
 let lang=store.get('kaktus-lang')=='en'?'en':'uk',spy;
 const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₴',unit=s=>lang=='en'?s.replace('мл','ml').replace('г','g'):s;
-const norm=s=>s.toLowerCase().replace(/[’'ʼ«»-]/g,' ').replace(/\s+/g,' ');
+/* Пошук: слово шукаємо від початку слів, з урахуванням закінчень («гриби» знаходить «грибами»). */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/([a-z])[\u0300-\u036f]+/g,'$1').normalize('NFC').replace(/[’'ʼ‘`´]/g,'').replace(/[^a-zа-яіїєґё0-9]+/g,' ').trim();
+const toks=s=>norm(s).split(' ').filter(Boolean);
+/* Слова, яких немає в назві, але за якими шукатимуть: [що є в українській назві, що додати] */
+const TAGS=[[/форел|лосос|оселед|(^|\s)уха/i,'риба fish'],[/тунц/i,'риба тунець fish'],[/еспресо|капучино|латте/i,'кава coffee'],[/куряч|курча/i,'курка'],[/чилі/i,'чілі'],[/чипси/i,'чіпси'],[/тар-тар/i,'тартар'],[/горілка/i,'водка']];
+const tagged=s=>TAGS.filter(t=>t[0].test(s)).map(t=>t[1]).join(' ');
+const SMALL=new Set('з із зі в у та і й до на with and of in'.split(' '));
+const CUT=/(ами|ями|ого|ому|ою|ею|ий|ій|ої|им|их|ів|ом|ем|ах|ях|[аеиіоуяюєїйь])$/;
+const TAIL=/^((я?н|ов)?(ий|ій|а|я|е|є|и|і|ї|о|у|ю|ь|ого|ому|ої|ою|ею|им|их|ими|ом|ем|ам|ям|ами|ями|ах|ях|ів)|к(а|и|у|ою|ами))?$/;
+function fits(w,list){let stem=/^[a-z]{4,}s$/.test(w)?w.slice(0,-1):w.replace(CUT,'');if(stem.length<3)stem=w;
+  return list.some(t=>t.startsWith(w)||t.startsWith(stem)&&TAIL.test(t.slice(stem.length)))}
+for(const s of secs){s.t=toks(s.uk+' '+s.en+' '+tagged(s.uk));s.names=[toks(s.uk),toks(s.en)];for(const it of s.items)it.t=[...toks([it.uk,it.en,it.duk,it.den,tagged(it.uk)].join(' ')),...s.t]}
 const cost=o=>o.by?`<span class="by">${money(o.price)}<small>${T[lang].per}</small></span>`:`<span${o.size?' class="sz"':''}>${o.size?`<small>${esc(unit(o.size))}</small>`:''}${money(o.price)}</span>`;
 const item=it=>{const d=it['d'+lang];return `<li><div class="tx"><h3>${esc(it[lang])}</h3>${d?`<p>${esc(d)}</p>`:''}${it.w?`<p>${it.w}${T[lang].g}</p>`:''}</div><div class="price">${it.opts.map(cost).join('')}</div></li>`};
 function draw(){
-  const words=norm($('q').value).trim().split(' ').filter(Boolean);
-  const hit=it=>words.every(w=>norm([it.uk,it.en,it.duk,it.den].join(' ')).includes(w));
-  let html='';
-  for(const g of groups){let h='';
-    for(const s of g.secs){const own=words.length&&words.every(w=>norm(s.uk+' '+s.en).includes(w)),list=own?s.items:s.items.filter(hit);
+  const all=toks($('q').value),main=all.filter(w=>!SMALL.has(w)),words=main.length?main:all;
+  const named=s=>words.length>0&&s.names.some(n=>n.length==1&&words.every(w=>fits(w,n)));
+  const order=[...groups].sort((a,b)=>b.secs.some(named)-a.secs.some(named));
+  let html='',count=0;
+  for(const g of order){let h='';
+    for(const s of g.secs){const list=s.items.filter(it=>words.every(w=>fits(w,it.t)));count+=list.length;
       if(list.length)h+=`<section id="${s.id}"><h2>${esc(s[lang])}</h2>${s['n'+lang]?`<p class="note">${esc(s['n'+lang])}</p>`:''}<ul class="items">${list.map(item).join('')}</ul></section>`}
     if(h)html+=`<div class="grp ${g.id=='bar'?'bar-g':''}">${h}</div>`}
   $('menu').innerHTML=html||`<p class="none">${T[lang].none}</p>`;
+  $('found').textContent=!words.length?'':count?T[lang].found+count:T[lang].none;
 }
 function text(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',T[lang][e.dataset.a]));document.title=T[lang].title;
   $('q').placeholder=T[lang].q;$('q').setAttribute('aria-label',T[lang].q);
   $('l-uk').setAttribute('aria-pressed',lang=='uk');$('l-en').setAttribute('aria-pressed',lang=='en');
   $('chips').innerHTML='<b class="pill" id="pill"></b>'+secs.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s[lang])}</a>`).join('');spy=null;
@@ -382,7 +406,13 @@ function text(){
 function index(){$('dt').textContent=T[lang].all;
   const nav=(name,list)=>`<h3>${esc(name)}</h3><nav>${list.map(s=>`<a href="#${s.id}"${s.id==spy?' class="now" aria-current="true"':''}>${esc(s[lang])}</a>`).join('')}</nav>`;
   $('db').innerHTML=nav(groups[0][lang],groups[0].secs)+nav(T[lang].bar,groups.slice(1).flatMap(g=>g.secs))}
-function search(on){for(const i of['rail','all','find'])$(i).hidden=on;$('q').hidden=$('shut').hidden=!on;if(on)$('q').focus();else if($('q').value){$('q').value='';draw()}}
+let back=0;
+const top0=()=>$('menu').offsetTop-60,jump=y=>scrollTo({top:y,behavior:'instant'});
+function search(on,stay){if(on!=$('q').hidden)return;
+  for(const i of['rail','all','find'])$(i).hidden=on;$('q').hidden=$('shut').hidden=!on;document.body.classList.toggle('finding',on);
+  if(on){back=scrollY;if(scrollY<top0())jump(top0());$('q').focus({preventScroll:true});return}
+  if($('q').value){$('q').value='';draw()}
+  if(!stay){jump(back);$('find').focus({preventScroll:true})}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let anim=0,hold=false,holdT;
 function edges(){const c=$('chips'),m=c.scrollWidth-c.clientWidth;$('prev').classList.toggle('show',c.scrollLeft>8);$('next').classList.toggle('show',c.scrollLeft<m-8)}
@@ -394,14 +424,14 @@ function mark(id){if(id===spy)return;spy=id;let on;
   const p=$('pill');p.style.opacity=on?1:0;
   if(on){p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`;slide(on.offsetLeft-($('chips').clientWidth-on.offsetWidth)/2)}else slide(0)}
 function release(){clearTimeout(holdT);holdT=setTimeout(()=>hold=false,160)}
-function go(id){search(false);const e=$(id);if(!e)return;hold=true;mark(id);e.scrollIntoView();release()}
+function go(id){search(false,true);const e=$(id);if(!e)return;hold=true;mark(id);e.scrollIntoView();release()}
 function onScroll(){if(hold)return release();let cur='';for(const s of secs){const e=$(s.id);if(e&&e.getBoundingClientRect().top<130)cur=s.id}mark(cur)}
 const use=l=>{lang=l;store.set('kaktus-lang',l);text();draw();onScroll();edges()};
 $('l-uk').onclick=()=>use('uk');$('l-en').onclick=()=>use('en');
 $('chips').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.s)}};
-$('find').onclick=()=>search(true);$('shut').onclick=()=>search(false);
-$('q').oninput=()=>{draw();if($('bar').getBoundingClientRect().top<=0)scrollTo({top:$('menu').offsetTop-60,behavior:'instant'})};
-$('q').onkeydown=e=>{if(e.key=='Escape')search(false);if(e.key=='Enter')$('q').blur()};
+$('find').onclick=()=>search(true);$('shut').onclick=e=>{$('find').classList.toggle('calm',e.detail>0);search(false)};$('find').onblur=()=>$('find').classList.remove('calm');
+$('q').oninput=()=>{draw();jump(top0())};
+$('q').onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();search(false)}if(e.key=='Enter')$('q').blur()};
 $('all').onclick=()=>{index();$('dlg').showModal()};
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target==$('dlg'))return $('dlg').close();
