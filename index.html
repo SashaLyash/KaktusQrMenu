@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Меню ресторану Кактус</title>
+<meta name="claude:search" content="Мобільне меню ресторану «Кактус» на вул. Корзо, 7 в Ужгороді, яке гість відкриває за QR-кодом зі столика. Страви, піца, напої та бар з цінами, пошук, перемикач української й англійської, список обраного з сумою для офіціанта. Жовтий, зелений і коричневий кольори логотипа з кактусом. Restaurant QR menu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Меню ресторану «Кактус», Ужгород, вул. Корзо, 7">
+<meta name="theme-color" content="#fff0a3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Podkova:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#f6dd3d;--leaf:#036936;--bark:#2c100c;--paper:#fff;--soft:#6b5450;--line:#e6dcd2;--side:max(16px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--bark);color-scheme:light;font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Podkova,"Roboto Slab",Rockwell,Georgia,serif;font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:#fff0a3;position:relative;overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) var(--side) 0;min-height:330px}
+.hero .sign{display:block;width:min(56vw,330px);height:auto;margin-left:-4px}
+.hero .art{position:absolute;right:max(-64px,calc((100vw - 1120px)/2 - 20px));top:62px;width:min(66vw,430px);height:auto;pointer-events:none}
+.hero h1{font-size:clamp(24px,6.6vw,44px);margin:20px 0 0;max-width:42vw}
+.hero p{margin:8px 0 0;font-weight:500;max-width:40vw}
+.lang{position:absolute;right:var(--side);top:calc(14px + env(safe-area-inset-top));z-index:2;display:flex;background:var(--bark);border-radius:8px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-width:44px;height:40px;border-radius:6px;font-weight:600}
+.lang [aria-pressed=true]{background:var(--sun);color:var(--bark)}
+.acts{position:relative;display:grid;gap:8px;margin:18px 0 20px;width:max-content;max-width:60vw}
+.acts a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;background:var(--leaf);color:#fff;text-decoration:none;font-weight:600}
+.acts a+a{background:var(--bark)}
+@media(min-width:800px){.hero{min-height:440px}.hero .art{top:20px}.hero h1{margin-top:40px;max-width:480px}.acts{display:flex}}
+</style>
+<header class="hero">
+<div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" type="button">UA</button><button id="l-en" type="button">EN</button></div>
+<img class="sign" src="assets/sign.webp" width="760" height="266" alt="Кактус">
+<img class="art" src="assets/cactus.webp" width="820" height="1016" alt="">
+<h1 data-t="h1">Меню ресторану</h1>
+<p data-t="addr">Ужгород, вул. Корзо, 7</p>
+<div class="acts"><a href="tel:+380503720455">050 372 04 55</a><a href="https://maps.google.com/?q=Ужгород, вул. Корзо, 7" target="_blank" rel="noopener" data-t="route">Прокласти маршрут</a></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--leaf);color:#fff;display:flex;gap:4px;align-items:center;padding:6px var(--side) 6px max(8px,calc(var(--side) - 8px));height:60px}
+.bar button{flex:none;width:46px;height:46px;border:0;background:none;color:#fff;border-radius:8px;display:grid;place-items:center}
+.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.bar :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+.chips{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;margin-right:calc(var(--side)*-1);padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;height:44px;padding:0 13px;border-radius:8px;text-decoration:none;font-weight:500;white-space:nowrap}
+.chips .on{background:var(--sun);color:var(--bark);font-weight:600}
+#q::-webkit-search-cancel-button{display:none}
+#q{flex:1;height:46px;border:0;border-radius:8px;background:#fff;color:var(--bark);padding:0 14px;font-size:16px;appearance:none}
+</style>
+<nav class="bar" id="bar">
+<button id="all" type="button" aria-label="Усі розділи"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="find" type="button" aria-label="Пошук"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<div class="chips" id="chips"></div>
+<input id="q" type="search" enterkeyhint="search" autocomplete="off" hidden>
+<button id="shut" type="button" aria-label="Закрити пошук" hidden><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</nav>
+
+<style>
+.grp{padding:8px var(--side) 44px}
+.grp.bar-g{background:var(--bark);color:#fff;--soft:#d3bfb8;--line:#55332c}
+.grp section{padding-top:34px}
+h2{font-size:clamp(30px,8vw,42px)}.bar-g h2{color:var(--sun)}
+.note{margin:6px 0 0;color:var(--soft)}
+.items{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px}
+@media(min-width:860px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.items li{border-bottom:1px solid var(--line);padding:13px 0;display:flex;gap:12px;align-items:center}
+.items .tx{flex:1}
+.items h3{font:600 17px/1.3 "Golos Text",system-ui,sans-serif;overflow-wrap:break-word}
+.items p{margin:3px 0 0;color:var(--soft);font-size:15px;line-height:1.35}
+.buy{display:grid;gap:6px;flex:none}
+.add{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;min-width:104px;padding:0 6px 0 12px;border:0;border-radius:8px;background:#f7f0dc;color:var(--bark);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add small{font-weight:400;font-size:13px;display:block;line-height:1.1}
+.add i{font-style:normal;width:28px;height:28px;border-radius:6px;background:var(--leaf);color:#fff;display:grid;place-items:center;flex:none;font-size:18px;line-height:1}
+.add.in{background:var(--sun)}.add.in i{font-size:15px;background:var(--bark)}
+.bar-g .add{background:#44211b;color:#fff}.bar-g .add.in{background:var(--sun);color:var(--bark)}
+.none{padding:48px var(--side);font-size:18px;min-height:50vh}
+</style>
+<main id="menu"></main>
+
+<style>
+footer{background:var(--leaf);color:#fff;padding:40px var(--side) 110px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+footer h2{color:var(--sun);font-size:28px}footer p{margin:10px 0 0;max-width:46ch}footer a{display:inline-block;padding:10px 0}
+</style>
+<footer>
+<div><h2 data-t="ft">Чекаємо на вас</h2><p data-t="addr2">Ужгород, Закарпатська область, вул. Корзо, 7</p><a href="tel:+380503720455">050 372 04 55</a></div>
+<div><h2 data-t="chk">Не дали чек?</h2><p data-t="chkp">Шановні гості! Якщо вам не видали друкований чек, офіціант або бармен оплатить рахунок замість вас.</p></div>
+</footer>
+
+<style>
+.mine{position:fixed;z-index:6;left:max(12px,calc(50vw - 260px));right:max(12px,calc(50vw - 260px));bottom:calc(12px + env(safe-area-inset-bottom));height:56px;border:0;border-radius:10px;background:var(--sun);color:var(--bark);box-shadow:0 0 0 2px var(--bark),0 8px 24px #2c100c55;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:17px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:100%;max-height:86dvh;border-radius:16px 16px 0 0;background:#fff;color:var(--bark);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+dialog::backdrop{background:#2c100cb0}
+.dh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 8px 8px 20px;z-index:1}
+.dh h2{font-size:28px}.dh button{width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1}
+.db{padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.db nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.db nav a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.db h3{font-size:20px;color:var(--leaf);margin:16px 0 2px}
+.row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+.row div{flex:1}.row small{display:block;color:var(--soft);font-size:14px}
+.row button{width:44px;height:44px;border:0;border-radius:8px;background:#f7f0dc;font-size:22px;line-height:1}
+.row output{width:24px;text-align:center;font-weight:600}
+.sum{display:flex;justify-content:space-between;font:800 26px Podkova,serif;padding:16px 0 4px}
+.clr{min-height:46px;border:0;background:none;text-decoration:underline;padding:0}
+</style>
+<button class="mine" id="mine" type="button" hidden></button>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" type="button" aria-label="Закрити">×</button></div><div class="db" id="db"></div></dialog>
+
+<script>
+/* ===== МЕНЮ. Щоб змінити страву або ціну, правте рядки нижче. =====
+   Українська назва ~ English name ~ вага ~ ціна ~ опис ~ description
+   Ціна з * означає «за 100 г». Кілька цін: L, 450 г=210; XL, 1350 г=630
+   Рядок з # відкриває розділ: # id ~ Назва ~ Name ~ примітка ~ note
+   Рядок з @ відкриває групу (@ kitchen, @ drinks, @ bar) */
+const MENU=`
+@ kitchen ~ Кухня ~ Kitchen
+# zakarpattia ~ Закарпатська кухня ~ Transcarpathian cuisine
+Кремзлики з білими грибами в сметанному соусі ~ Potato pancakes with mushrooms in creamy sauce ~ 200/75 ~ 220
+Кремзлики зі сметаною ~ Potato pancakes with sour cream ~ 300/75 ~ 160
+Кремзлики по-гуцульськи зі смаженою свининою ~ Potato pancakes with fried pork and mushroom sauce ~ 200/75/100 ~ 330
+Гуляш з оленини ~ Venison stew ~ 200 ~ 280
+Угорський гуляш ~ Hungarian gulyás ~ 200 ~ 180 ~ ~ Stew of meat and vegetables
+Млинці з м’ясом під грибним соусом ~ Pancakes with meat and mushrooms ~ 200/100 ~ 270
+Лоці печене ~ Pork steak with onions ~ 100/40/50 ~ 210
+Відбивна по-гуцульськи в картопляній паніровці ~ Transcarpathian pork chop in potato breading ~ 200/50 ~ 200
+Банош з бринзою та шкварками ~ Banosh, corn porridge with cheese ~ 350 ~ 180
+Банош з білими грибами ~ Banosh, corn porridge with mushrooms ~ 350 ~ 235
+Свинина по-верховинськи ~ Pork under mushroom sauce ~ 200/50 ~ 300
+Печеня лісника ~ Pork stew with potatoes and mushrooms ~ 350 ~ 250
+Форель «Шипіт» ~ Fried trout ~ ~ 220*
+Стейк свинячий на ребрі ~ Smoked pork BBQ ~ ~ 140*
+Білі гриби у сметанному соусі ~ Mushrooms with sour cream ~ 150 ~ 220
+Люля-кебаб з оленини ~ Venison lula kebab ~ 200/50 ~ 370
+Дошка Шерифа ~ Sheriff’s board ~ 800/600/300 ~ 1700 ~ ~ A platter with beef, chicken, pork and baked potato with lard
+# sides ~ Гарніри ~ Side dishes
+Картопля з салом та бринзою ~ Roast potatoes with bacon and cheese ~ 300 ~ 120
+Картопля пюре ~ Mashed potatoes ~ 200 ~ 75
+Картопля фрі ~ Fries ~ 150 ~ 85
+Різі-бізі ~ Rice with vegetables ~ 200 ~ 75
+# soups ~ Супи ~ Soups
+Грибова поливка з локшиною ~ Mushroom soup with noodles ~ 350 ~ 160
+Угорська уха ~ Hungarian fish soup ~ 500 ~ 190
+Курячий бульйон ~ Chicken broth with noodles ~ 350 ~ 110
+Борщ ~ Borsch ~ 350 ~ 140 ~ ~ Beetroot soup with vegetables and veal
+Бограч ~ Bograch ~ 400 ~ 160 ~ ~ Traditional Hungarian soup of pork, potato and spices
+Боб-гуляш по-угорськи ~ Hungarian bean goulash ~ 500 ~ 210 ~ ~ Famous Hungarian soup of smoked pork, beans and paprika
+Суп по-гуцульськи ~ Hutsul soup ~ 350 ~ 150
+# salads ~ Салати ~ Salads
+Салат «Цезар» ~ Caesar salad ~ 300 ~ 190
+Салат «Цезар» з лососем ~ Caesar salad with salmon ~ 280 ~ 250
+Салат «Корзо» ~ Korzo salad ~ 250 ~ 120 ~ ~ Ham, cheese, peas and pickles in mayonnaise
+Салат «Шопський» ~ Shopska salad ~ 200 ~ 130 ~ ~ Tomatoes, cucumbers and peppers under a thick layer of grated cheese
+Салат з яловичиною гриль ~ Grilled beef salad ~ 300 ~ 250
+Салат грецький ~ Greek salad ~ 200 ~ 180
+Салат картопляний з курячим філе ~ Potato salad with chicken ~ 200 ~ 120 ~ ~ Chicken fillet and mushrooms in mayonnaise
+Салат «Полонинський» ~ Fresh vegetable salad ~ 250 ~ 90
+Салат зі свіжої капусти ~ Fresh cabbage salad ~ 200 ~ 65
+Свіжі огірки та томати зі сметаною ~ Tomatoes and cucumbers with sour cream ~ 200 ~ 90
+Мариновані огірки/помідори з цибулею ~ Pickled cucumbers/tomatoes with onions ~ 250 ~ 100
+Салат з квашеної капусти ~ Sauerkraut ~ 250 ~ 100
+Мексиканський салат ~ Mexican salad ~ 200 ~ 165 ~ ~ Beans, beef, tomatoes, hot sauce
+Салат з тунцем гриль ~ Grilled tuna salad ~ 300 ~ 250
+# starters ~ Закуски ~ Appetizers
+Сирний сет ~ Cheese set ~ 200/80 ~ 280 ~ ~ Mozzarella, parmigiano, blue cheese, cheese, nuts
+Закуска до горілки ~ Vodka appetizer ~ 200 ~ 110 ~ Сало, мариновані огірки, гострий перець ~ Lard, pickles, hot pepper
+Ковбойська закуска до горілки ~ Cowboy vodka appetizer ~ 1100 ~ 465 ~ Сало, оселедець, мариновані огірки, квашена капуста, гострий перець ~ Lard, herring, pickles, sauerkraut, hot pepper
+М’ясна закуска ~ Meat platter ~ 200 ~ 220
+Гаряча закуска до пива ~ Hot beer platter ~ 900/150 ~ 700 ~ Курячі крильця, курячі сердечка, мисливські ковбаски, картопля фрі, соуси ~ Chicken wings, chicken hearts, grilled sausages, fries, sauces
+Пивна тарілка ~ Beer platter ~ 250 ~ 380 ~ Бастурма, махан, чорізо, сир ~ Pastirma, mahan, chorizo, cheese
+Цибулеві кільця ~ Onion rings ~ 200/50 ~ 175
+Курячі сердечка ~ Chicken hearts ~ 200/50 ~ 180
+Смажені курячі крильця в соусі ~ Fried chicken wings in sauce ~ 300/50 ~ 300
+Мисливські ковбаски з грінками ~ Grilled sausages with toast ~ 160/100/50 ~ 150
+Бастурма ~ Pastirma ~ 50/50 ~ 135 ~ ~ Highly seasoned, air-dried cured beef
+Сирна помазанка ~ Melted cheese cream ~ 200/100 ~ 180
+Яєшня з шинкою на тості ~ Fried eggs with ham on toast ~ 120/50 ~ 120
+Омлет з шинкою та салом ~ Scrambled eggs with bacon and ham ~ 120/50 ~ 110
+Вареники з картоплею, салом та бринзою ~ Potato dumplings with bacon and cheese ~ 350 ~ 125
+Пельмені по-домашньому ~ Meat dumplings ~ 320 ~ 140
+Пельмені фрі ~ Fried dumplings ~ 200/30 ~ 120
+Сир фрі ~ Fried cheese ~ 150/50 ~ 150
+Лаваш з куркою та сиром ~ Chicken and cheese wrap ~ 340 ~ 200
+Лаваш з сиром та овочами ~ Cheese and vegetable wrap ~ 340 ~ 200
+Лаваш з моцарелою та яловичиною ~ Mozzarella and beef wrap ~ 340 ~ 250
+Оселедець ~ Herring ~ 100/30 ~ 100
+Паштет з грінками ~ Pâté with croutons ~ 150/200 ~ 180
+# mains ~ Другі страви ~ Main dishes
+Барбекю з курячого філе ~ Chicken BBQ ~ 140/100 ~ 200 ~ Подається з печеними яблуками та ананасом ~ Served with apples and pineapple slices
+Кордон блю ~ Chicken cordon bleu ~ 150/50 ~ 230
+Січеник з томатами та моцарелою ~ Frikadelle with tomatoes and mozzarella ~ 250/50 ~ 240
+Курячий стейк ~ Smoked chicken steak ~ ~ 140*
+Відбивна куряча в яйці або сухарях ~ Chicken schnitzel ~ 125/50 ~ 150
+Куряче філе під легким соусом ~ Chicken fillet in creamy sauce ~ 100/100/50 ~ 150
+Курча з білими грибами ~ Chicken fillet with mushrooms and sour cream sauce ~ 180/50 ~ 230
+Татарський біфштекс ~ Steak tartare ~ 130/100 ~ 285 ~ ~ Raw minced beef with raw egg
+Яловичина гриль під грибним соусом ~ Beef BBQ with mushroom sauce ~ 150/100 ~ 400
+Відварна яловичина під легким соусом ~ Tender beef in cream sauce ~ 200/50 ~ 230
+Стейк з яловичини ~ Beef steak ~ 200/50 ~ 395
+Мексиканське чилі з квасолею ~ Mexican chili with beans ~ 300 ~ 175
+Свинячі ребра в соусі чилі ~ Pork ribs in chilli sauce ~ ~ 140*
+Стейк свинячий на ребрі ~ Smoked pork BBQ ~ ~ 140*
+Фієста Гранде ~ Fiesta Grande ~ 650/50 ~ 600 ~ На двох, подається з гарніром та соусом з білих грибів ~ For two, served with vegetable stew, mushrooms and sour cream sauce
+Форель «Шипіт» ~ Fried trout ~ ~ 220*
+Риба по-ужгородськи ~ Uzhhorod-style fish ~ 200/50 ~ 215 ~ Соковите рибне філе у картопляній стружці, запечене зі шматочками болгарського перцю ~ Fish fillet rolled in potato chips, baked with chunks of pepper
+Стейк з лосося ~ Salmon steak ~ ~ 280*
+Філе тунця під вершковим соусом ~ Tuna fillet in creamy sauce ~ 200/50 ~ 380
+# pizza ~ Піца ~ Pizza ~ L — 450 г, XL — 1350 г ~ L is 450 g, XL is 1350 g
+Гавайська ~ Hawaiian ~ ~ L=210; XL=630 ~ Сир, куряче філе, ананаси, кукурудза ~ Cheese, chicken, pineapple, corn
+Вегетаріанська ~ Vegetarian ~ ~ L=185; XL=555 ~ Сир, гриби, перець, помідори, кукурудза, оливки ~ Cheese, mushrooms, pepper, tomatoes, corn, olives
+Гуцульська ~ Hutsul ~ ~ L=170; XL=510 ~ Бринза, перець, помідори, мисливські ковбаски ~ Bryndza cheese, pepper, tomatoes, sausages
+Трансильванська ~ Transylvanian ~ ~ L=220; XL=660 ~ Ковбаса, шинка, гриби, помідори, перець ~ Sausage, ham, mushrooms, tomatoes, pepper
+Поло ~ Polo ~ ~ L=200; XL=600 ~ Сир, шинка, куряче філе, гриби ~ Cheese, ham, chicken, mushrooms
+Чотири сири ~ Four cheese ~ ~ L=265; XL=800
+Маргарита ~ Margherita ~ ~ L=170; XL=510 ~ Помідори, моцарела ~ Tomatoes, mozzarella
+Мексиканська ~ Mexican ~ ~ L=235; XL=700 ~ Чорізо, квасоля, кукурудза, моцарела, гострий соус ~ Chorizo, beans, corn, mozzarella, spicy sauce
+Хантер ~ Hunter ~ ~ L=290; XL=870 ~ Курка, моцарела, перець, гриби, ковбаски, оленина ~ Chicken, mozzarella, pepper, mushrooms, sausages, venison
+# desserts ~ Десерти ~ Desserts
+Млинці з яблуками та вершками ~ Crepes with apples and cream ~ 300 ~ 135
+Млинці з джемом та вершками ~ Crepes with jam and cream ~ 300 ~ 120
+Сирники зі сметаною та джемом ~ Quark pancakes with jam and sour cream ~ 150/50/25 ~ 140
+Шоколадний Дон Жуан ~ Chocolate Don Juan ~ 200 ~ 190 ~ Шоколадний мус з пломбіром, вершками, горішками та карамеллю ~ Chocolate mousse with ice cream, whipped cream, walnuts and caramel
+Морозиво з джемом ~ Ice cream with jam ~ 200 ~ 110
+Морозиво з фруктами ~ Ice cream with fruit ~ 230 ~ 145
+Морозиво з шоколадом та горішками ~ Ice cream with chocolate and walnuts ~ 200 ~ 160
+Шоколадний фондан ~ Chocolate fondant ~ 80/120 ~ 210
+Мілкшейк ~ Milkshake ~ 200 ~ 85 ~ Сніжний, банановий, шоколадний ~ Vanilla, banana, chocolate
+# snacks ~ До пива ~ Beer snacks
+Чипси ~ Chips ~ ~ 70
+Арахіс ~ Peanuts ~ 100 ~ 70
+Фісташки ~ Pistachios ~ 60 ~ 90
+Сир косичка ~ Braided cheese ~ 100 ~ 70
+Соломка бретцель ~ Pretzel sticks ~ ~ 50
+Кабаноси ~ Kabanosy sausages ~ 100 ~ 100
+В’ялене м’ясо ~ Jerky ~ 50 ~ 100
+# sauces ~ Соуси ~ Sauces
+Пішта ~ Spicy tomato ~ ~ 35
+Чилі солодкий ~ Sweet and sour ~ ~ 35
+Тар-тар ~ Garlic ~ ~ 35
+Майонез, кетчуп, сметана ~ Mayonnaise, ketchup, sour cream ~ ~ 15
+# extras ~ Різне ~ Extras
+Мед ~ Honey ~ ~ 20
+Вершки порційні ~ Cream ~ ~ 10
+Джем ~ Jam ~ ~ 20
+Чипси яблучні ~ Apple chips ~ ~ 70
+Вишня в шоколаді ~ Cherry in chocolate ~ ~ 170
+@ drinks ~ Напої ~ Drinks
+# drinks ~ Напої ~ Drinks
+Еспресо ~ Espresso ~ ~ 50
+Капучино ~ Cappuccino ~ ~ 60
+Латте ~ Latte ~ ~ 70
+Кава з молоком ~ Coffee with milk ~ ~ 70
+Чай, імбир, обліпиха ~ Tea, ginger, sea buckthorn tea ~ ~ 50
+Чай з джемом ~ Tea with jam ~ ~ 60
+Холодний чай ~ Iced tea ~ ~ 60
+Глінтвейн ~ Mulled wine ~ ~ 80
+Апельсиновий фреш ~ Fresh orange juice ~ ~ 125
+Лимонад ~ Lemonade ~ ~ 90
+Узвар ~ Stewed fruit drink ~ ~ 50
+Квас ~ Kvass ~ ~ 60
+Сік Rich ~ Rich juice ~ ~ 50
+Coca-Cola, Fanta, Sprite, Bonaqua, Tonic ~ Coca-Cola, Fanta, Sprite, Bonaqua, Tonic ~ ~ 60
+Мінеральна вода «Шаянська» ~ Shayanska mineral water ~ ~ 55
+Енергетик Burn ~ Burn energy drink ~ ~ 90
+@ bar ~ Бар ~ Bar
+# beer ~ Пиво ~ Beer
+Pilsner Urquell ~ Pilsner Urquell ~ ~ 160
+Warsteiner ~ Warsteiner ~ ~ 140 ~ Німеччина ~ Germany
+Kronenbourg Blanc ~ Kronenbourg Blanc ~ ~ 80
+Львівське ~ Lvivske ~ ~ 50
+Bergschloss ~ Bergschloss ~ ~ 70 ~ Крафтове ~ Craft
+Пражське ~ Prazhske ~ ~ 70 ~ Крафтове ~ Craft
+Carlsberg ~ Carlsberg ~ ~ 90 ~ Безалкогольне ~ Non-alcoholic
+# wine ~ Вина ~ Wine
+Cola de Com. ~ Cola de Com. ~ ~ 750 мл=320 ~ Іспанія ~ Spain
+Chianti ~ Chianti ~ ~ 100 мл=110; 750 мл=825 ~ Італія ~ Italy
+Pinot Grigio ~ Pinot Grigio ~ ~ 100 мл=80; 750 мл=600 ~ Італія ~ Italy
+Чизай Каберне ~ Chizay Cabernet ~ ~ 750 мл=450
+Чизай Limited Edition ~ Chizay Limited Edition ~ ~ 100 мл=70; 750 мл=525
+Marlborough San ~ Marlborough San ~ ~ 100 мл=140; 750 мл=1000 ~ Нова Зеландія ~ New Zealand
+Prosecco Sizarini ~ Prosecco Sizarini ~ ~ 750 мл=700 ~ Італія ~ Italy
+Prosecco ~ Prosecco ~ ~ 200 мл=100 ~ Італія ~ Italy
+Ігристе Чизай ~ Chizay sparkling ~ ~ 750 мл=400
+Шампанське Артемівське ~ Artemivske sparkling ~ ~ 750 мл=430
+Мартіні ~ Martini ~ ~ 100 мл=90
+Ігристе VILLA UA ~ VILLA UA sparkling ~ ~ 750 мл=250
+Вино Bench ~ Bench wine ~ ~ 750 мл=500 ~ Безалкогольне ~ Non-alcoholic
+Ігристе Bench, Zomin ~ Bench, Zomin sparkling ~ ~ 750 мл=700 ~ Безалкогольне ~ Non-alcoholic
+# schnapps ~ Настоянки та міцні ~ Schnapps and spirits ~ Ціна за 50 г ~ Price per 50 g
+Граппа Чизай ~ Chizay grappa ~ ~ 60
+Абсент ~ Absinthe ~ ~ 80
+Jägermeister ~ Jägermeister ~ ~ 100 ~ Бальзам ~ Herbal liqueur
+Unicum Zwack ~ Unicum Zwack ~ ~ 140 ~ Бальзам ~ Herbal liqueur
+Бехеровка ~ Becherovka ~ ~ 90
+Текіла Cuervo ~ Tequila Cuervo ~ ~ 100
+Джин Beefeater ~ Gin Beefeater ~ ~ 100
+Ром Captain Morgan ~ Rum Captain Morgan ~ ~ 100
+Джин Карпатський ~ Carpathian gin ~ ~ 60
+Настоянка плодова ~ Homemade schnapps ~ ~ 60
+Довбуш медовий ~ Dovbush honey ~ ~ 60
+# vodka ~ Горілка ~ Vodka ~ Ціна за 50 г ~ Price per 50 g
+Absolut ~ Absolut ~ ~ 100
+Finlandia ~ Finlandia ~ ~ 100
+Nemiroff De Luxe ~ Nemiroff De Luxe ~ ~ 70
+Nemiroff ~ Nemiroff ~ ~ 50
+Гетьман Premium ~ Hetman Premium ~ ~ 70
+Гетьман ICE ~ Hetman ICE ~ ~ 50
+Green Day ~ Green Day ~ ~ 50
+Львівська Шляхетна ~ Lvivska Shliakhetna ~ ~ 50
+Держава ~ Derzhava ~ ~ 50
+Палиночка ~ Palinka schnapps ~ ~ 70 ~ Фруктова, яблуко, груша, айва ~ Fruit, apple, pear, quince
+# whiskey ~ Віскі ~ Whiskey ~ Ціна за 50 г ~ Price per 50 g
+Monkey Shoulder ~ Monkey Shoulder ~ ~ 170
+Jack Daniel’s ~ Jack Daniel’s ~ ~ 120
+Jameson ~ Jameson ~ ~ 120
+Jim Beam ~ Jim Beam ~ ~ 110
+Johnnie Walker Red Label ~ Johnnie Walker Red Label ~ ~ 100
+Bell’s ~ Bell’s ~ ~ 70
+# cognac ~ Коньяк ~ Cognac ~ Ціна за 50 г ~ Price per 50 g
+Hennessy ~ Hennessy ~ ~ 250
+Ужгород ~ Uzhhorod ~ ~ 220
+Тиса ~ Tysa ~ ~ 170
+Закарпатський ~ Zakarpatskyi ~ ~ 70
+# liqueur ~ Лікери ~ Liqueurs ~ Ціна за 50 г ~ Price per 50 g
+Kahlúa ~ Kahlúa ~ ~ 100
+Baileys ~ Baileys ~ ~ 100
+De Kuyper ~ De Kuyper ~ ~ 100
+Самбука ~ Sambuca ~ ~ 100
+Campari ~ Campari ~ ~ 90
+Aperol ~ Aperol ~ ~ 70
+Старий Таллінн ~ Vana Tallinn ~ ~ 70
+Лимончело ~ Limoncello ~ ~ 60
+`;
+{
+const T={
+uk:{h1:'Меню ресторану',addr:'Ужгород, вул. Корзо, 7',route:'Прокласти маршрут',ft:'Чекаємо на вас',addr2:'Ужгород, Закарпатська область, вул. Корзо, 7',chk:'Не дали чек?',chkp:'Шановні гості! Якщо вам не видали друкований чек, офіціант або бармен оплатить рахунок замість вас.',q:'Страва або інгредієнт',all:'Розділи меню',mine:'Мій вибір',per:'за 100 г',g:' г',none:'Нічого не знайшли. Спробуйте коротше слово.',sum:'Разом',say:'Покажіть цей список офіціанту. Замовлення звідси не надсилається.',wt:'Страви на вагу пораховано за 100 г, точну суму буде в чеку.',clr:'Очистити список',add:'Додати до вибору'},
+en:{h1:'Restaurant menu',addr:'7 Korzo St, Uzhhorod',route:'Get directions',ft:'See you soon',addr2:'7 Korzo St, Uzhhorod, Zakarpattia, Ukraine',chk:'No receipt?',chkp:'Dear guests! If you are not given a printed receipt, the staff will pay the bill for you.',q:'Dish or ingredient',all:'Menu sections',mine:'My picks',per:'per 100 g',g:' g',none:'Nothing found. Try a shorter word.',sum:'Total',say:'Show this list to your waiter. It does not place an order.',wt:'Dishes sold by weight are counted per 100 g; the receipt has the exact amount.',clr:'Clear the list',add:'Add to my picks'}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const groups=[],secs=[],opts={};
+for(const line of MENU.trim().split('\n')){
+  const f=line.replace(/^[@#] /,'').split('~').map(s=>s.trim());
+  if(line[0]=='@')groups.push({id:f[0],uk:f[1],en:f[2],secs:[]});
+  else if(line[0]=='#'){const s={id:f[0],uk:f[1],en:f[2],nuk:f[3],nen:f[4],items:[]};secs.push(s);groups.at(-1).secs.push(s)}
+  else{const s=secs.at(-1),it={uk:f[0],en:f[1],w:f[2],duk:f[4],den:f[5]};
+    it.opts=f[3].split(';').map(p=>{const [a,b]=p.includes('=')?p.split('='):['',p],o={it,size:a.trim(),price:parseInt(b),by:b.includes('*')};o.key=s.id+':'+it.uk+':'+o.size;opts[o.key]=o;return o});
+    s.items.push(it)}
+}
+let lang=store.get('kaktus-lang')=='en'?'en':'uk',cart=store.get('kaktus-cart')||{},spy,view='';
+for(const k in cart)if(!opts[k])delete cart[k];
+const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₴',unit=s=>lang=='en'?s.replace('мл','ml').replace('г','g'):s;
+const norm=s=>s.toLowerCase().replace(/[’'ʼ«»-]/g,' ').replace(/\s+/g,' ');
+const btn=o=>{const n=cart[o.key]||0,sub=o.by?T[lang].per:unit(o.size);return `<button type="button" class="add${n?' in':''}" data-k="${esc(o.key)}" aria-label="${esc(T[lang].add+': '+o.it[lang]+' '+sub+', '+money(o.price)+(n?' × '+n:''))}"><span>${money(o.price)}${sub?`<small>${esc(sub)}</small>`:''}</span><i>${n||'+'}</i></button>`};
+const item=it=>{const d=it['d'+lang];return `<li><div class="tx"><h3>${esc(it[lang])}</h3>${d?`<p>${esc(d)}</p>`:''}${it.w?`<p>${it.w}${T[lang].g}</p>`:''}</div><div class="buy">${it.opts.map(btn).join('')}</div></li>`};
+function draw(){
+  const words=norm($('q').value).trim().split(' ').filter(Boolean);
+  const hit=it=>words.every(w=>norm([it.uk,it.en,it.duk,it.den].join(' ')).includes(w));
+  let html='';
+  for(const g of groups){let h='';
+    for(const s of g.secs){const own=words.length&&words.every(w=>norm(s.uk+' '+s.en).includes(w)),list=own?s.items:s.items.filter(hit);
+      if(list.length)h+=`<section id="${s.id}"><h2>${esc(s[lang])}</h2>${s['n'+lang]?`<p class="note">${esc(s['n'+lang])}</p>`:''}<ul class="items">${list.map(item).join('')}</ul></section>`}
+    if(h)html+=`<div class="grp ${g.id=='bar'?'bar-g':''}">${h}</div>`}
+  $('menu').innerHTML=html||`<p class="none">${T[lang].none}</p>`;
+}
+function text(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);
+  $('q').placeholder=T[lang].q;$('q').setAttribute('aria-label',T[lang].q);
+  $('l-uk').setAttribute('aria-pressed',lang=='uk');$('l-en').setAttribute('aria-pressed',lang=='en');
+  $('chips').innerHTML=secs.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s[lang])}</a>`).join('');spy='';
+}
+function total(){let n=0,m=0;for(const k in cart){n+=cart[k];m+=cart[k]*opts[k].price}
+  $('mine').hidden=!n;$('mine').innerHTML=`<span>${T[lang].mine}: ${n}</span><span>${money(m)}</span>`;return m}
+function set(k,n){if(n>0)cart[k]=n;else delete cart[k];store.set('kaktus-cart',cart);
+  document.querySelectorAll('.add').forEach(b=>{if(b.dataset.k==k){const f=document.activeElement==b,t=document.createElement('template');t.innerHTML=btn(opts[k]);const nb=t.content.firstChild;b.replaceWith(nb);if(f)nb.focus({preventScroll:true})}});total()}
+function picks(){const ks=Object.keys(cart);if(!ks.length)return $('dlg').close();
+  view='picks';$('dt').textContent=T[lang].mine;
+  $('db').innerHTML=`<p style="margin:0 0 6px">${T[lang].say}</p>`+ks.map(k=>{const o=opts[k],s=o.by?T[lang].per:unit(o.size);return `<div class="row"><div>${esc(o.it[lang])}<small>${s?esc(s)+' · ':''}${money(o.price)}</small></div><button type="button" data-d="-1" data-k="${esc(k)}" aria-label="−1">−</button><output>${cart[k]}</output><button type="button" data-d="1" data-k="${esc(k)}" aria-label="+1">+</button></div>`}).join('')+`<div class="sum"><span>${T[lang].sum}</span><span>${money(total())}</span></div>${ks.some(k=>opts[k].by)?`<p class="note">${T[lang].wt}</p>`:''}<button type="button" class="clr" data-clear>${T[lang].clr}</button>`}
+function index(){view='index';$('dt').textContent=T[lang].all;
+  $('db').innerHTML=groups.map(g=>`${g.secs.length>1?`<h3>${esc(g[lang])}</h3>`:`<h3>${esc(g[lang])}</h3>`}<nav>${g.secs.map(s=>`<a href="#${s.id}">${esc(s[lang])}</a>`).join('')}</nav>`).join('')}
+function search(on){for(const i of['chips','all','find'])$(i).hidden=on;$('q').hidden=$('shut').hidden=!on;if(on)$('q').focus();else if($('q').value){$('q').value='';draw()}}
+function go(id){search(false);$(id)?.scrollIntoView()}
+function onScroll(){let cur='';for(const s of secs){const e=$(s.id);if(e&&e.getBoundingClientRect().top<130)cur=s.id}
+  if(cur==spy)return;spy=cur;
+  for(const a of $('chips').children){const on=a.dataset.s==cur;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');$('chips').scrollLeft=a.offsetLeft-$('chips').offsetLeft-12}else a.removeAttribute('aria-current')}
+  if(!cur)$('chips').scrollLeft=0}
+const use=l=>{lang=l;store.set('kaktus-lang',l);text();draw();total();onScroll()};
+$('l-uk').onclick=()=>use('uk');$('l-en').onclick=()=>use('en');
+$('menu').onclick=e=>{const b=e.target.closest('.add');if(b)set(b.dataset.k,(cart[b.dataset.k]||0)+1)};
+$('chips').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.s)}};
+$('find').onclick=()=>search(true);$('shut').onclick=()=>search(false);
+$('q').oninput=()=>{draw();if($('bar').getBoundingClientRect().top<=0)scrollTo({top:$('menu').offsetTop-60,behavior:'instant'})};
+$('q').onkeydown=e=>{if(e.key=='Escape')search(false);if(e.key=='Enter')$('q').blur()};
+$('all').onclick=()=>{index();$('dlg').showModal()};$('mine').onclick=()=>{picks();$('dlg').showModal()};
+$('dx').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target==$('dlg'))return $('dlg').close();
+  const a=e.target.closest('a'),b=e.target.closest('[data-d]');
+  if(a){e.preventDefault();$('dlg').close();go(a.hash.slice(1))}
+  else if(b){const k=b.dataset.k,d=b.dataset.d;set(k,(cart[k]||0)+ +d);picks();[...$('db').querySelectorAll('[data-d]')].find(x=>x.dataset.k==k&&x.dataset.d==d)?.focus()}
+  else if(e.target.closest('[data-clear]')){cart={};store.set('kaktus-cart',cart);draw();total();$('dlg').close()}};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+text();draw();total();
+if(location.hash)go(location.hash.slice(1));onScroll();
+}
+</script></body></html>
