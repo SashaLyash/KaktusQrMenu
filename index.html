@@ -83,10 +83,10 @@ h2{font-size:clamp(30px,8vw,42px)}.bar-g h2{color:var(--sun)}
 .items h3{font:600 17px/1.3 "Golos Text",system-ui,sans-serif;overflow-wrap:break-word}
 .items p{margin:3px 0 0;color:var(--soft);font-size:15px;line-height:1.35}
 .price{flex:none;display:grid;gap:6px;font-weight:600;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.price span{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;min-width:78px;padding:7px 12px;border-radius:8px;background:#f2f1ef;border:1px solid #e2dfdb;line-height:1.3}
-.price .sz small{margin-right:auto}
+.price span{display:flex;align-items:baseline;justify-content:center;gap:8px;min-width:78px;padding:7px 12px;border-radius:8px;background:#f2f1ef;border:1px solid #e2dfdb;line-height:1.3}
+.price .sz{justify-content:flex-end}.price .sz small{margin-right:auto}
 .price small{font-weight:400;font-size:14px;color:var(--soft)}
-.price .by{flex-direction:column;align-items:flex-end;gap:0}
+.price .by{flex-direction:column;align-items:center;gap:0}
 .bar-g .price span{background:#ffffff12;border-color:#ffffff24}
 .none{padding:48px var(--side);font-size:18px;min-height:50vh}
 </style>
@@ -111,10 +111,9 @@ dialog::backdrop{background:#2c100cb0}
 .dh h2{font-size:28px}.dh button{width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1}
 .db{padding:0 20px calc(20px + env(safe-area-inset-bottom))}
 .db nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.db nav a{display:flex;align-items:center;min-height:48px;padding:6px 14px;border-radius:10px;background:#f7f0dc;text-decoration:none;font-weight:600;line-height:1.2}
+.db nav a{display:flex;align-items:center;min-height:48px;padding:6px 14px;border-radius:10px;background:#f2f1ef;border:1px solid #e2dfdb;text-decoration:none;font-weight:600;line-height:1.2}
 .db nav a:last-child:nth-child(odd){grid-column:1/-1}
-.db nav.dark a{background:var(--bark);color:#fff}
-.db nav a.now{background:var(--sun);color:var(--bark)}
+.db nav a.now{background:var(--sun);border-color:var(--sun)}
 .db h3{font-size:20px;color:var(--leaf);margin:18px 0 10px}.db h3:first-child{margin-top:4px}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1" autofocus></h2><button id="dx" type="button" aria-label="Закрити">×</button></div><div class="db" id="db"></div></dialog>
@@ -361,7 +360,7 @@ for(const line of MENU.trim().split('\n')){
 let lang=store.get('kaktus-lang')=='en'?'en':'uk',spy;
 const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₴',unit=s=>lang=='en'?s.replace('мл','ml').replace('г','g'):s;
 const norm=s=>s.toLowerCase().replace(/[’'ʼ«»-]/g,' ').replace(/\s+/g,' ');
-const cost=o=>o.by?`<span class="by">${money(o.price)}<small>${T[lang].per}</small></span>`:`<span class="sz">${o.size?`<small>${esc(unit(o.size))}</small>`:''}${money(o.price)}</span>`;
+const cost=o=>o.by?`<span class="by">${money(o.price)}<small>${T[lang].per}</small></span>`:`<span${o.size?' class="sz"':''}>${o.size?`<small>${esc(unit(o.size))}</small>`:''}${money(o.price)}</span>`;
 const item=it=>{const d=it['d'+lang];return `<li><div class="tx"><h3>${esc(it[lang])}</h3>${d?`<p>${esc(d)}</p>`:''}${it.w?`<p>${it.w}${T[lang].g}</p>`:''}</div><div class="price">${it.opts.map(cost).join('')}</div></li>`};
 function draw(){
   const words=norm($('q').value).trim().split(' ').filter(Boolean);
@@ -381,8 +380,8 @@ function text(){
   $('chips').innerHTML='<b class="pill" id="pill"></b>'+secs.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s[lang])}</a>`).join('');spy=null;
 }
 function index(){$('dt').textContent=T[lang].all;
-  const nav=(name,list,dark)=>`<h3>${esc(name)}</h3><nav${dark?' class="dark"':''}>${list.map(s=>`<a href="#${s.id}"${s.id==spy?' class="now" aria-current="true"':''}>${esc(s[lang])}</a>`).join('')}</nav>`;
-  $('db').innerHTML=nav(groups[0][lang],groups[0].secs)+nav(T[lang].bar,groups.slice(1).flatMap(g=>g.secs),true)}
+  const nav=(name,list)=>`<h3>${esc(name)}</h3><nav>${list.map(s=>`<a href="#${s.id}"${s.id==spy?' class="now" aria-current="true"':''}>${esc(s[lang])}</a>`).join('')}</nav>`;
+  $('db').innerHTML=nav(groups[0][lang],groups[0].secs)+nav(T[lang].bar,groups.slice(1).flatMap(g=>g.secs))}
 function search(on){for(const i of['rail','all','find'])$(i).hidden=on;$('q').hidden=$('shut').hidden=!on;if(on)$('q').focus();else if($('q').value){$('q').value='';draw()}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let anim=0,hold=false,holdT;
